@@ -31,6 +31,11 @@ describe("validateMobile", () => {
     it("rejects a wrong prefix (not 09)", () => {
         expect(validateMobile("08171234567").valid).toBe(false);
     });
+
+    it("rejects a too-long mobile number", () => {
+        const result = validateMobile("091712345678");
+        expect(result.valid).toBe(false);
+    });
 });
 
 describe("validateTIN", () => {
