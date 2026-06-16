@@ -18,6 +18,10 @@ describe("fmtNumber", () => {
         expect(fmtNumber(1234.567)).toBe("1,234.57");
     });
 
+    it("formats a million with separators", () => {
+        expect(fmtNumber(1000000)).toBe("1,000,000.00");
+    });
+
     it("throws on invalid input (NaN)", () => {
         expect(() => fmtNumber(NaN)).toThrow();
     });
